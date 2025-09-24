@@ -4,9 +4,10 @@
 using namespace std;
 #include <iostream>
 
-AdminUser::AdminUser(const std::string &name, ChatRoom *room) : Users(name)
+AdminUser::AdminUser(const std::string& name, const std::string& pwd, ChatRoom* room) 
+         : Users(name, pwd)
 {
-    this->chatRooms = room;
+    if (room) addChatRoom(room);
 }
 
 AdminUser::~AdminUser()
@@ -14,18 +15,20 @@ AdminUser::~AdminUser()
     //empty
 }
 
-void AdminUser::send(const std::string &message)
+void AdminUser::send(const std::string& message, ChatRoom* room)
 {
-    Users::send(message, chatRooms);
+    Users::send(message, room);
 }
 
-void AdminUser::receive(std::string message, Users fromUser, ChatRoom *room)
+void AdminUser::receive(const std::string& message, const Users& fromUser, ChatRoom* room)
 {
     Users::receive(message, fromUser, room);
+    std::cout << "[ADMIN NOTIFY] " << getName() << " saw: " << message << "\n";
 }
 
-void AdminUser::kick(ChatRoom *room, Users *User)
+void AdminUser::kick(ChatRoom* room, Users* User)
 {
+    if (!room || !User) return;
     room->removeUser(User);
     room->sendMessage("(ADMIN ACTION) Kicked user: " + User->getName(), this);
 }

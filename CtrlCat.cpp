@@ -60,7 +60,7 @@ void CtrlCat::removeUser(Users *user)
     saveMessage("--leave--", user);
 }
 
-void CtrlCat::sendMessage(const std::string &message, Users *fromUser)
+void CtrlCat::sendMessage(const std::string& message, Users* fromUser)
 {
     saveMessage(message, fromUser);
 
@@ -75,7 +75,8 @@ void CtrlCat::sendMessage(const std::string &message, Users *fromUser)
     }
 }
 
-void CtrlCat::saveMessage(const std::string &message, Users *fromUser)
+void CtrlCat::saveMessage(const std::string& message, Users* fromUser)
 {
-    history = history + (fromUser->getName() + ": " + message + "\n");
+    std::string line = (fromUser ? fromUser->getName() : "Unknown") + std::string(": ") + message;
+    history.push_back(line);
 }

@@ -4,9 +4,10 @@
 using namespace std;
 #include <iostream>
 
-TeacherUser::TeacherUser(const std::string &name, ChatRoom *room) : Users(name)
+TeacherUser::TeacherUser(const std::string& name, const std::string& pwd, ChatRoom* room) 
+           : Users(name, pwd)
 {
-    this->chatRooms = room;
+    if (room) addChatRoom(room);
 }
 
 TeacherUser::~TeacherUser()
@@ -14,18 +15,19 @@ TeacherUser::~TeacherUser()
     //empty
 }
 
-void TeacherUser::send(std::string message, ChatRoom *room)
+void TeacherUser::send(const std::string& message, ChatRoom* room)
 {
     Users::send(message, room);
 }
 
-void TeacherUser::receive(std::string message, Users fromUser, ChatRoom *room)
+void TeacherUser::receive(const std::string& message, const Users& fromUser, ChatRoom* room)
 {
     Users::receive(message, fromUser, room);
     cout << "[TEACHER INBOX] " << fromUser.getName() << " -> " << getName() << ": " << message << '\n';
 }
 
-void TeacherUser::askQuestion(ChatRoom *room, const std::string &question)
+void TeacherUser::askQuestion(ChatRoom* room, const std::string& question)
 {
+    if (!room) return;
     room->sendMessage("(QUESTION) " + question, this);
 }

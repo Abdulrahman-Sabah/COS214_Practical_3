@@ -1,4 +1,6 @@
-#pragma once
+#ifndef LOGMESSAGECOMMAND_H
+#define LOGMESSAGECOMMAND_H
+
 #include "Command.h"
 
 class LogMessageCommand : public Command {
@@ -7,3 +9,5 @@ public:
     ~LogMessageCommand();
     void execute();
 };
+
+#endif

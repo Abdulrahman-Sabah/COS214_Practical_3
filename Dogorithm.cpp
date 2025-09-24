@@ -60,7 +60,7 @@ void Dogorithm::removeUser(Users *user)
     saveMessage("--leave--", user);
 }
 
-void Dogorithm::sendMessage(const std::string &message, Users *fromUser)
+void Dogorithm::sendMessage(const std::string& message, Users* fromUser)
 {
     saveMessage(message, fromUser);
 
@@ -75,7 +75,8 @@ void Dogorithm::sendMessage(const std::string &message, Users *fromUser)
     }
 }
 
-void Dogorithm::saveMessage(const std::string &message, Users *fromUser)
+void Dogorithm::saveMessage(const std::string& message, Users* fromUser)
 {
-    history = history + (fromUser->getName() + ": " + message + "\n");
+        std::string line = (fromUser ? fromUser->getName() : "Unknown") + std::string(": ") + message;
+    history.push_back(line);
 }

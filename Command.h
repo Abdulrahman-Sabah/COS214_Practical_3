@@ -1,3 +1,6 @@
+#ifndef COMMAND_H
+#define COMMAND_H
+
 #include <string>
 
 class ChatRoom;
@@ -14,3 +17,5 @@ public:
     virtual ~Command();
     virtual void execute() = 0; 
 };
+
+#endif  
