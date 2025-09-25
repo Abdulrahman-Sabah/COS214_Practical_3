@@ -21,9 +21,9 @@ void Dogorithm::registerUser(Users *user)
     }
 
     bool exists = false;
-    for (std::size_t i = 0; i < members.size(); ++i)
+    for (std::size_t i = 0; i < users.size(); ++i)
     {
-        if (members[i] == user)
+        if (users[i] == user)
         {
             exists = true;
             break;
@@ -32,7 +32,7 @@ void Dogorithm::registerUser(Users *user)
 
     if (!exists)
     {
-        members.push_back(user);
+        users.push_back(user);
         saveMessage("--join--", user);
     }
     else
@@ -48,11 +48,11 @@ void Dogorithm::removeUser(Users *user)
         return;
     }
 
-    for (std::size_t i = 0; i < members.size(); ++i)
+    for (std::size_t i = 0; i < users.size(); ++i)
     {
-        if (members[i] == user)
+        if (users[i] == user)
         {
-            members.erase(members.begin() + static_cast<long>(i));
+            users.erase(users.begin() + static_cast<long>(i));
             break;
         }
     }
@@ -64,9 +64,9 @@ void Dogorithm::sendMessage(const std::string& message, Users* fromUser)
 {
     saveMessage(message, fromUser);
 
-    for (std::size_t i = 0; i < members.size(); ++i)
+    for (std::size_t i = 0; i < users.size(); ++i)
     {
-        Users *u = members[i];
+        Users *u = users[i];
 
         if (fromUser)
         {
@@ -77,6 +77,6 @@ void Dogorithm::sendMessage(const std::string& message, Users* fromUser)
 
 void Dogorithm::saveMessage(const std::string& message, Users* fromUser)
 {
-        std::string line = (fromUser ? fromUser->getName() : "Unknown") + std::string(": ") + message;
-    history.push_back(line);
+    std::string line = (fromUser ? fromUser->getName() : "Unknown") + std::string(": ") + message;
+    chatHistory.push_back(line);
 }

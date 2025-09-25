@@ -9,10 +9,6 @@ class Users;
 
 class CtrlCat : public ChatRoom 
 {
-
-private:
-    std::vector<Users*> members;
-    std::vector<std::string> history;
 public:
     CtrlCat(); 
     ~CtrlCat();

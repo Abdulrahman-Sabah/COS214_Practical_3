@@ -9,9 +9,6 @@ class Users;
 
 class Dogorithm : public ChatRoom 
 {
-private:
-    std::vector<Users*> members;
-    std::vector<std::string> history;
 public:
     Dogorithm(); 
     ~Dogorithm();
