@@ -1,3 +1,5 @@
+#ifndef USERS_H
+#define USERS_H
 
 #include <string>
 #include <vector>
@@ -9,18 +11,22 @@ class Command;
 class Users 
 {
 protected:
-    ChatRoom* chatRooms; 
-    std::string name;       
-    //Command*  commandQueue;
+    std::vector<ChatRoom*> chatRooms; 
+    std::string name;  
+    std::string password;   // simple plain text for demo (not secure)     
     std::vector<Command*> commandQueue; 
 
 public:
-    Users(const std::string& n);
+    Users(const std::string& n = "", const std::string& pwd = "");
     virtual ~Users();
-    string getName() const;
-    void send(string message, ChatRoom* room);
-    void receive(string message, Users fromUser, ChatRoom* room);
+    const std::string& getName() const;
+    bool checkPassword(const std::string& pwd) const;
+    virtual void send(const std::string& message, ChatRoom* room);
+    virtual void receive(const std::string& message, const Users& fromUser, ChatRoom* room);
     void addCommand(Command* command);  
     void executeAll();
-    
+    void addChatRoom(ChatRoom* room);
+    void removeChatRoom(ChatRoom* room);
 };
+
+#endif

@@ -21,9 +21,9 @@ void CtrlCat::registerUser(Users *user)
     }
 
     bool exists = false;
-    for (std::size_t i = 0; i < members.size(); ++i)
+    for (std::size_t i = 0; i < users.size(); ++i)
     {
-        if (members[i] == user)
+        if (users[i] == user)
         {
             exists = true;
             break;
@@ -32,7 +32,7 @@ void CtrlCat::registerUser(Users *user)
 
     if (!exists)
     {
-        members.push_back(user);
+        users.push_back(user);
         saveMessage("--join--", user);
     }
     else
@@ -41,18 +41,18 @@ void CtrlCat::registerUser(Users *user)
     }
 }
 
-void CtrlCat::removeUser(Users *user)
+void CtrlCat::removeUser(Users* user)
 {
     if (user == nullptr)
     {
         return;
     }
 
-    for (std::size_t i = 0; i < members.size(); ++i)
+    for (std::size_t i = 0; i < users.size(); ++i)
     {
-        if (members[i] == user)
+        if (users[i] == user)
         {
-            members.erase(members.begin() + static_cast<long>(i));
+            users.erase(users.begin() + static_cast<long>(i));
             break;
         }
     }
@@ -60,13 +60,13 @@ void CtrlCat::removeUser(Users *user)
     saveMessage("--leave--", user);
 }
 
-void CtrlCat::sendMessage(const std::string &message, Users *fromUser)
+void CtrlCat::sendMessage(const std::string& message, Users* fromUser)
 {
     saveMessage(message, fromUser);
 
-    for (std::size_t i = 0; i < members.size(); ++i)
+    for (std::size_t i = 0; i < users.size(); ++i)
     {
-        Users *u = members[i];
+        Users* u = users[i];
 
         if (fromUser)
         {
@@ -75,7 +75,8 @@ void CtrlCat::sendMessage(const std::string &message, Users *fromUser)
     }
 }
 
-void CtrlCat::saveMessage(const std::string &message, Users *fromUser)
+void CtrlCat::saveMessage(const std::string& message, Users* fromUser)
 {
-    history = history + (fromUser->getName() + ": " + message + "\n");
+    std::string line = (fromUser ? fromUser->getName() : "Unknown") + std::string(": ") + message;
+    chatHistory.push_back(line);
 }

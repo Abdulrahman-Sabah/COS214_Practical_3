@@ -9,10 +9,10 @@ class ChatRoom;
 class TeacherUser : public Users 
 {
 public:
-    TeacherUser(const std::string& name, ChatRoom* room);
+    TeacherUser(const std::string& name, const std::string& pwd = "", ChatRoom* room = nullptr);
     ~TeacherUser() ;
-    void send(std::string message, ChatRoom* room);
-    void receive(std::string message, Users fromUser, ChatRoom* room) ;
+    void send(const std::string& message, ChatRoom* room);
+    void receive(const std::string& message, const Users& fromUser, ChatRoom* room) ;
     void askQuestion(ChatRoom* room, const std::string& question);
 };
 
