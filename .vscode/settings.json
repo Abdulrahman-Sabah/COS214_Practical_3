@@ -1,6 +1,7 @@
 {
     "C_Cpp.errorSquiggles": "disabled",
     "files.associations": {
+        "*.embeddedhtml": "html",
         "array": "cpp",
         "atomic": "cpp",
         "bit": "cpp",
@@ -9,21 +10,14 @@
         "cmath": "cpp",
         "compare": "cpp",
         "concepts": "cpp",
-
         "string": "cpp",
-
         "optional": "cpp",
         "random": "cpp",
         "string_view": "cpp",
-        "random": "cpp",
-        "string": "cpp",
-
         "fstream": "cpp",
-
         "numbers": "cpp",
         "ostream": "cpp",
-        "ostream": "cpp",
         "sstream": "cpp",
-
+        "vector": "cpp"
     }
 }
