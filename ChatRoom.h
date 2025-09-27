@@ -1,3 +1,9 @@
+/**
+ * @file ChatRoom.cpp
+ * @brief Implements the ChatRoom class, which manages users and message flow.
+ * @author Abdulrahman Sabah
+ * @date 2025-09-27
+ */
 #ifndef CHATROOM_H
 #define CHATROOM_H
 
@@ -16,8 +22,18 @@ protected:
     std::vector<std::string> chatHistory;   
 
 public:
+    /**
+ * @brief Construct a new Chat Room:: Chat Room object
+ * 
+ * @param name name of the chat room
+ */
     ChatRoom(const std::string& name);
+    /**
+ * @brief Destroy the Chat Room:: Chat Room object
+ * 
+ */
     virtual ~ChatRoom() = 0;
+
     virtual void registerUser(Users* user) = 0;
     virtual void removeUser(Users* user) = 0;
     virtual void sendMessage(const std::string& message, Users* fromUser) = 0;  
