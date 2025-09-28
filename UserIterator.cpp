@@ -1,8 +1,12 @@
 #include "UserIterator.h"
 #include <string>
+#include "IUserIterator.h"
 
-UserIterator::UserIterator(const std::vector<User*>& users) : users(users) {}
+UserIterator::UserIterator(const std::vector<User*>& users)
+    : users(users), i(0) {}  
 
+UserIterator::~UserIterator() {}
+    
 void UserIterator::first() 
 { 
     i = 0; 
