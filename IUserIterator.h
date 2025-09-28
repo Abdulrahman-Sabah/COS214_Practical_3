@@ -1,16 +1,45 @@
+/**
+ * @file IUserIterator.h
+ * @brief Interface for iterating over Users objects.
+ * @author Abdulrahman Sabah
+ * @date 2025-09-27
+ */
+
 #ifndef IUSERITERATOR_H
 #define IUSERITERATOR_H
 
-class User;
+class Users;
 
-struct IUserIterator 
+/**
+ * @class IUserIterator
+ * @brief Abstract iterator for Users.
+ *
+ * Provides basic iteration methods to check for more elements
+ * and to access the next element.
+ */
+class IUserIterator
 {
-    IUserIterator();
-    virtual ~IUserIterator();
-    virtual void first() = 0;
-    virtual void next() = 0;
-    virtual bool isDone() const = 0;
-    virtual User* currentItem() const = 0;
+protected:
+    /**
+     * @brief  Prevent direct instantiation
+     */
+    IUserIterator() = default;
+
+public:
+    /**
+     * @brief Ensure proper cleanup
+     */
+    virtual ~IUserIterator() = default;
+    /**
+     * @brief Check if more Users exist.
+     * @return true if more elements are available, false otherwise.
+     */
+    virtual bool hasNext() const = 0;
+    /**
+     * @brief Get the next Users element.
+     * @return Pointer to the next Users, or nullptr if none.
+     */
+    virtual Users *next() = 0;
 };
 
 #endif

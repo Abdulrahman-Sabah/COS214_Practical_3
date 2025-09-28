@@ -1,41 +1,73 @@
 #include "MessageIterator.h"
 
+/**
+ * @file MessageIterator.h
+ * @brief Interface for iterating over messages.
+ * @author Abdulrahman Sabah
+ * @date 2025-09-27
+ */
 
-// MessageIterator::MessageIterator(const std::vector<std::string>& msgs) : msgs(msgs) {}
+/**
+ * @brief A default constructor.
+ */
 
-void MessageIterator::first() 
-{ 
-    i = 0; 
+MessageIterator::MessageIterator(const std::vector<std::string> &msgs) : msgs(msgs) {}
+
+/**
+ * @brief  Ensure proper cleanup
+ */
+
+MessageIterator::~MessageIterator() {};
+
+/**
+ * @brief Move to the next message.
+ */
+void MessageIterator::first()
+{
+    i = 0;
 }
-void MessageIterator::next()  
-{ 
+
+/**
+ * @brief Check if iteration is finished.
+ * @return true if no more messages, false otherwise.
+ */
+void MessageIterator::next()
+{
     if (i < msgs.size())
     {
-        ++i; 
-    } 
+        ++i;
+    }
 }
 
-bool MessageIterator::isDone() const 
-{ 
-    if (i >= msgs.size()) 
+/**
+ * @brief Check if iteration is finished.
+ * @return true if no more messages, false otherwise.
+ */
+bool MessageIterator::isDone() const
+{
+    if (i >= msgs.size())
     {
         return true;
-    } 
-    else 
+    }
+    else
     {
         return false;
-    } 
+    }
 }
 
-const std::string& MessageIterator::currentItem() const 
+/**
+ * @brief Get the current message.
+ * @return Reference to the current message string.
+ */
+const std::string &MessageIterator::currentItem() const
 {
-      static const std::string empty = "";
+    static const std::string empty = "";
 
-    if (isDone()) 
+    if (isDone())
     {
         return empty;
-    } 
-    else 
+    }
+    else
     {
         return msgs[i];
     }

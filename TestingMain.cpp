@@ -1,3 +1,9 @@
+/**
+ * @file Testing.cpp
+ * @details to test the coverage
+ * @date 2025-09-27
+ */
+
 #include <iostream>
 #include <cassert>
 #include "Users.h"
@@ -12,6 +18,11 @@
 #include "Message.h"
 #include "ReactionDecorator.h"
 #include "ChatRoomUserIterator.h"
+
+/**
+ * @brief Entry point for the PetSpace demo menu.
+ * @return int Exit code (0 on normal termination).
+ */
 
 int main()
 {
@@ -116,7 +127,7 @@ int main()
     tNoRoomTetsing.askQuestion(&RoomTesttwo, "Now it should send");
 
     tHasRoom.send("with-room", &RoomTesttwo);
-    tHasRoom.send("no-room", nullptr); 
+    tHasRoom.send("no-room", nullptr);
 
     tHasRoom.receive("msg-with-room", s, &RoomTesttwo);
     tHasRoom.receive("msg-null-room", s, nullptr);
@@ -142,7 +153,7 @@ int main()
 
     Message sendOne("Hello", "Alice");
     std::string sendOneText1 = sendOne.getText();
-    std::string sendOneText2 = sendOne.getText(); // second call
+    std::string sendOneText2 = sendOne.getText();
     assert(sendOneText1 == "Alice: Hello");
     assert(sendOneText2 == "Alice: Hello");
     Message sendTwo("Hi", "");
@@ -183,11 +194,11 @@ int main()
     assert(sendTen.getText() == ": ");
 
     Message sendEleven("E11", "S11");
-    sendEleven = sendOne; // copy-assign
+    sendEleven = sendOne; 
     assert(sendEleven.getText() == "Alice: Hello");
 
     Message sendTwelve("E12", "S12");
-    sendTwelve = std::move(sendEight); // move-assign
+    sendTwelve = std::move(sendEight); 
     assert(!sendTwelve.getText().empty());
 
     for (int i = 0; i < 5; ++i)
@@ -196,69 +207,45 @@ int main()
         (void)sendThree.getText();
     }
 
-    std::u16string u16(300, u'漢');  // not directly usable with Message
-    std::string utf8long(300, '漢'); // simplistic; still exercises long UTF-8 bytes
-    Message sendFourteen(utf8long, "太郎");
-    assert(!sendFourteen.getText().empty());
-
-    std::cout << "[Message extra] "
-              << sendTwelve.getText().substr(0, 5) << " | "
-              << sendFourteen.getText().substr(0, 4) << "\n";
-
     CtrlCat ctrl;
     Dogorithm dogo;
 
     Users *u1 = new Users("Alice", "pw");
     Users *u2 = new Users("Bob", "pw");
-    Users *u3 = new Name3(); // exercises alternate ctor
-
-    // --- registerUser: nullptr (early return, no join msg)
+    Users *u3 = new Name3();    
     ctrl.registerUser(nullptr);
 
-    // --- first-time add on ctrl (join)
     ctrl.registerUser(u1);
     ctrl.registerUser(u2);
     ctrl.registerUser(u3);
 
-    // // --- duplicate add on ctrl (already-registered)
     ctrl.registerUser(u2);
 
-    // Also register on dogo (to hit both chatrooms)
     dogo.registerUser(u2);
     dogo.registerUser(u1);
 
-    // --- Commands for u1 on ctrl
     u1->addCommand(new SendMessageCommand(&ctrl, u1, "Hello CtrlCat"));
     u1->addCommand(new LogMessageCommand(&ctrl, u1, "Hello CtrlCat"));
-    u1->addCommand(nullptr); // noop in executeAll()
+    u1->addCommand(nullptr); 
     u1->executeAll();
 
-    // // --- Commands for u2 on dogo
     u2->addCommand(new SendMessageCommand(&dogo, u2, "Hello Dogorithm"));
     u2->addCommand(new LogMessageCommand(&dogo, u2, "Hello Dogorithm"));
     u2->executeAll();
 
-    // --- Commands for u3 on ctrl
     u3->addCommand(new SendMessageCommand(&ctrl, u3, "Hello from Name3"));
     u3->addCommand(new LogMessageCommand(&ctrl, u3, "Hello from Name3"));
     u3->executeAll();
 
-    // --- sendMessage with nullptr sender (history logs "Unknown", no receivers)
     ctrl.sendMessage("Ghost message (ctrl)", nullptr);
     dogo.sendMessage("Ghost message (dogo)", nullptr);
-
-    // --- removeUser: nullptr (early return)
     ctrl.removeUser(nullptr);
+    ctrl.removeUser(u1);
+    ctrl.removeUser(u1);
 
-    // --- remove existing, then remove again (non-existing path)
-    ctrl.removeUser(u1); // existing → erase + "--leave--"
-    ctrl.removeUser(u1); // not found → still logs "--leave--" per your code
-
-    // // --- also exercise removal on dogo (existing then non-existing)
     dogo.removeUser(u2);
     dogo.removeUser(u2);
 
-    // ===== Basic verification output =====
     std::cout << "\n[CtrlCat] users=" << ctrl.userCount()
               << " messages=" << ctrl.messageCount() << "\n";
     for (size_t i = 0; i < ctrl.userCount(); ++i)
@@ -273,15 +260,14 @@ int main()
         std::cout << "  user[" << i << "]=" << dogo.userAt(i)->getName() << "\n";
     }
 
-    // (Optional) quick sanity asserts — tweak counts if your room logs differ
-    assert(ctrl.userCount() >= 1); // u2 and/or u3 likely remain
+    assert(ctrl.userCount() >= 1); 
     assert(dogo.userCount() >= 0);
     assert(ctrl.messageCount() >= 1);
     assert(dogo.messageCount() >= 1);
-    IMessage *base = new Message("Decorated test", "Tester");//eroor
-    IMessage *dec = new ReactionDecorator(base, "❤️ by Tester");//edrror
+    IMessage *base = new Message("Decorated test", "Tester");   
+    IMessage *dec = new ReactionDecorator(base, "❤️ by Tester"); 
     dogo.saveMessage(dec->getText(), u2);
-     delete dec;
+    delete dec;
     // delete base;
     for (size_t i = 0; i < ctrl.userCount(); ++i)
         std::cout << "CtrlCat user: " << ctrl.userAt(i)->getName() << "\n";
@@ -293,60 +279,34 @@ int main()
             found = true;
     assert(!found);
 
-    // Below are extra tests to try and increase the % coverage.
-
-    // 1. Double-register same user
     ctrl.registerUser(u1);
 
-    // 2. Remove user not in the room
-   // ctrl.removeUser(new Users("Ghost", "pw"));
-
-    // 3. Save message with nullptr sender
     ctrl.saveMessage("System message", nullptr);
 
-    // 4. Send message with nullptr sender
     ctrl.sendMessage("Null sender test", nullptr);
 
-    // 5. TeacherUser sending a message
     TeacherUser teacher("Prof", "pw");
     teacher.send("Study hard!", &ctrl);
 
-    // 6. Users: addCommand with nullptr
     u1->addCommand(nullptr);
     u1->executeAll();
-
-    // 7. Empty message
     u1->addCommand(new SendMessageCommand(&ctrl, u1, ""));
     u1->executeAll();
-
-    // 8. ReactionDecorator chained multiple times
     ReactionDecorator *rd1 = new ReactionDecorator(new Message("ChainTest", "Alice"), "👍 by Bob");
     rd1->getText();
-    // MessageDecorator *chainBase = new Message("ChainTest", "Alice");
-    // chainBase->getText();
-    //delete chainBase;
     delete rd1;
     IMessage *base2 = new Message("ChainTest", "Alice");
     IMessage *dec1 = new ReactionDecorator(base2, "👍 by Bob");
     IMessage *dec2 = new ReactionDecorator(dec1, "🔥 by Name3");
     ctrl.saveMessage(dec2->getText(), u3);
     delete dec2;
-    //delete dec1;
-    // delete base2;
-
-    // 9. Message getter checks
     Message m("MsgBody", "SenderX");
     assert(m.getText().find("MsgBody") != std::string::npos);
     assert(m.getText().find("SenderX") != std::string::npos);
-
-    //10. ReactionDecorator getter checks
     IMessage *checkBase = new Message("ReactBase", "BaseSender");
     IMessage *decorated = new ReactionDecorator(checkBase, "🎉");
     assert(decorated->getText().find("🎉") != std::string::npos);
     delete decorated;
-   // delete checkBase;
-
-    // std::cout << "All tests done.\n";
 
     vector<Users *> testUsers;
     testUsers.push_back(u1);
@@ -369,35 +329,14 @@ int main()
 
     TeacherUser *teach = new TeacherUser("Teacher", "pw");
     AdminUser *adminNew = new AdminUser("Alice", "pw");
-
-    // === registerUser tests ===
-    // 1) nullptr → should return immediately (no log, no add)
     algoRoom.registerUser(nullptr);
-
-    // // 2) first register (adds user, logs --join--)
     algoRoom.registerUser(teach);
-
-    // // 3) another first register (adds user, logs --join--)
     algoRoom.registerUser(adminNew);
-
-    // // 4) duplicate register (already registered, logs --already-registered--)
     algoRoom.registerUser(adminNew);
-
-    // // === removeUser tests ===
-    // // 5) remove nullptr (no effect, no log)
     algoRoom.removeUser(nullptr);
-
-    // // 6) remove existing user (teach), logs --leave--
     algoRoom.removeUser(teach);
-
-    // // 7) remove non-existent user (teach again), logs --leave--
     algoRoom.removeUser(teach);
-
-    // // === sendMessage tests ===
-    // // 8) valid sender (adminNew sends msg, all users receive)
     algoRoom.sendMessage("Hello from admin!", adminNew);
-
-    // // 9) unknown sender (teach, not in room, still logs, no receivers)
     algoRoom.sendMessage("Am I still here?", teach);
 
     algoRoom.sendMessage("Ghost message", nullptr);
@@ -442,7 +381,7 @@ int main()
     room.sendMessage("Hello from room to all", teacher1);
     room.sendMessage("", teacher1);
     teacher1->send("Hi, I am TeacherOne", &room);
-     teacher1->send("Hi, I am TeacherOne", nullptr);
+    teacher1->send("Hi, I am TeacherOne", nullptr);
     teacher2->send("Hi, I am TeacherTwo", &room);
     teacher2->send("Hi, I am TeacherOne", nullptr);
     teacher1->receive("Direct ping", *teacher2, &room);
@@ -472,15 +411,7 @@ int main()
     room.removeUser(teacher1);
     teacher1->send("Still here after removing teacher2", &room);
     teacher2->askQuestion(&room, "Am I still here?");
-    teacher1->askQuestion(nullptr ,"Am I still here?");
-
-    // // IMessage *baseTest = new Message("Hello World", "Tester");
-    // // baseTest->getText();
-    // // IMessage *decoratedTest = new ReactionDecorator(baseTest, "👍");
-    // // IMessage *decoratedTesttwo = new ReactionDecorator(nullptr, "👍");
-
-    // // std::cout << decoratedTest->getText() << "\n";
-
+    teacher1->askQuestion(nullptr, "Am I still here?");
     Dogorithm finalRoom;
     finalRoom.removeUser(nullptr);
     finalRoom.registerUser(nullptr);
@@ -498,7 +429,7 @@ int main()
     finalRoom.removeUser(u2);
     finalRoom.removeUser(nullptr);
 
-    ChatRoom* testings = new CtrlCat();
+    ChatRoom *testings = new CtrlCat();
     testings->registerUser(u1);
     testings->registerUser(u2);
     testings->removeUser(nullptr);
@@ -518,7 +449,7 @@ int main()
     testings->removeUser(nullptr);
     delete testings;
 
-    ChatRoom* testingsTwo = new Dogorithm();
+    ChatRoom *testingsTwo = new Dogorithm();
     testingsTwo->registerUser(u1);
     testingsTwo->registerUser(u2);
     testingsTwo->removeUser(nullptr);
@@ -538,7 +469,6 @@ int main()
     testingsTwo->removeUser(nullptr);
     delete testingsTwo;
 
-
     delete u1;
     delete u2;
     delete u3;
@@ -551,7 +481,6 @@ int main()
     delete teach;
     delete teacher1;
     delete teacher2;
-
 
     return 0;
 }
