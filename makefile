@@ -32,3 +32,7 @@ demo-run: DemoMain
 clean:
 	rm -f $(OBJS) DemoMain TestingMain
 	@echo "Cleaned object files and executables."
+
+valgrind: TestingMain
+	@echo "Running Valgrind on TestingMain..."
+	valgrind --leak-check=full --show-leak-kinds=all --track-origins=yes ./TestingMain
