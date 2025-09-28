@@ -1,6 +1,6 @@
 /**
  * @file Dogorithm.cpp
- * @brief Implements the CtrlCat chat room, a concrete ChatRoom subclass that manages
+ * @brief Implements the Dogorithm chat room, a concrete ChatRoom subclass that manages
  *        user registration, message broadcasting, and chat history.
  * @author Abdulrahman Sabah
  * @date 2025-09-27

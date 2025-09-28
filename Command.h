@@ -21,27 +21,34 @@ class Users;
  *          represents an action (e.g., sending or logging a message) that can
  *          be executed in the context of a chat room by a specific user.
  */
-class Command {
+class Command
+{
 protected:
-    ChatRoom*   chatRoom;
-    Users*      fromUser;
+    ChatRoom *chatRoom;
+    Users *fromUser;
     std::string message;
 
 public:
     /**
- * @brief Construct a new Command object.
- * 
- * @param room Pointer to the chat room where the command will be executed.
- * @param user Pointer to the user who issued the command.
- * @param msg  The message or action associated with the command.
- */
-    Command(ChatRoom* room, Users* user, const std::string& msg);
+     * @brief Construct a new Command object.
+     *
+     * @param room Pointer to the chat room where the command will be executed.
+     * @param user Pointer to the user who issued the command.
+     * @param msg  The message or action associated with the command.
+     */
+    Command(ChatRoom *room, Users *user, const std::string &msg);
     /**
- * @brief Destroy the Command object.
- * 
- */
+     * @brief Destroy the Command object.
+     *
+     */
     virtual ~Command();
-    virtual void execute() = 0; 
+    /**
+     * @brief Execute the command.
+     * @details Pure virtual function that must be implemented by concrete commands.
+     *          Defines the specific behavior of the command (e.g., sending a message
+     *          or logging it to history).
+     */
+    virtual void execute() = 0;
 };
 
-#endif  
+#endif

@@ -1,5 +1,5 @@
 /**
- * @file CtrlCat.cpp
+ * @file CtrlCat.h
  * @brief Implements the CtrlCat chat room, a concrete ChatRoom subclass that manages
  *        user registration, message broadcasting, and chat history.
  * @author Abdulrahman Sabah

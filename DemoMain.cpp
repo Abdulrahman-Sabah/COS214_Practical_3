@@ -1,6 +1,6 @@
 /**
  * @file DemoMain.cpp
- * @brief Console demo for the PetSpace chat system: user register/login, join rooms,
+ * @brief user register/login, join rooms,
  *        send/log messages via Command pattern, react with decorators, and view history.
  * @author Abdulrahman Sabah
  * @date 2025-09-27
@@ -36,7 +36,7 @@ static std::string promptLine(const std::string &label)
 }
 
 /**
- * @brief Entry point for the PetSpace demo menu.
+ * @brief Entry point for the demo menu.
  * @return int Exit code (0 on normal termination).
  */
 

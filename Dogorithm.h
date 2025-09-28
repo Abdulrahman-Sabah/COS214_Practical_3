@@ -1,6 +1,6 @@
 /**
  * @file Dogorithm.h
- * @brief Implements the CtrlCat chat room, a concrete ChatRoom subclass that manages
+ * @brief Implements the Dogorithm chat room, a concrete ChatRoom subclass that manages
  *        user registration, message broadcasting, and chat history.
  * @author Abdulrahman Sabah
  * @date 2025-09-27
@@ -13,7 +13,14 @@
 #include <vector>
 
 class Users;
-
+/**
+ * @class Dogorithm
+ * @brief A concrete ChatRoom implementation named "Dogorithm".
+ * @details The Dogorithm class handles registering and removing users,
+ *          broadcasting messages to all members, and saving chat history. 
+ *          It inherits from ChatRoom and provides the required implementations 
+ *          for managing community interaction.
+ */
 class Dogorithm : public ChatRoom
 {
 public:

@@ -207,9 +207,6 @@ int main()
         (void)sendThree.getText();
     }
 
-    std::u16string u16(300, u'漢');  // not directly usable with Message
-    std::string utf8long(300, '漢'); // simplistic; still exercises long UTF-8 bytes
-    Message sendFourteen(utf8long, "太郎");
     assert(!sendFourteen.getText().empty());
 
     std::cout << "[Message extra] "
@@ -562,7 +559,6 @@ int main()
     delete teach;
     delete teacher1;
     delete teacher2;
-
 
     return 0;
 }
