@@ -1,3 +1,9 @@
+/**
+ * @file Testing.cpp
+ * @details to test the coverage
+ * @date 2025-09-27
+ */
+
 #include <iostream>
 #include <cassert>
 #include "Users.h"
@@ -12,6 +18,11 @@
 #include "Message.h"
 #include "ReactionDecorator.h"
 #include "ChatRoomUserIterator.h"
+
+/**
+ * @brief Entry point for the PetSpace demo menu.
+ * @return int Exit code (0 on normal termination).
+ */
 
 int main()
 {
@@ -551,7 +562,6 @@ int main()
     delete teach;
     delete teacher1;
     delete teacher2;
-
 
     return 0;
 }

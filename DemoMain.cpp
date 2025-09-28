@@ -1,4 +1,10 @@
-// DemoMain.cpp
+/**
+ * @file DemoMain.cpp
+ * @brief user register/login, join rooms,
+ *        send/log messages via Command pattern, react with decorators, and view history.
+ * @author Abdulrahman Sabah
+ * @date 2025-09-27
+ */
 #include <iostream>
 #include <string>
 #include <vector>
@@ -16,12 +22,23 @@
 #include "Message.h"
 #include "ReactionDecorator.h"
 
-static std::string promptLine(const std::string &label) {
+/**
+ * @brief Prompt the user and read a full line from stdin.
+ * @param label Label to display before input.
+ * @return std::string The line the user entered (may be empty).
+ */
+static std::string promptLine(const std::string &label) 
+{
     std::cout << label << ": ";
     std::string s;
     std::getline(std::cin, s);
     return s;
 }
+
+/**
+ * @brief Entry point for the demo menu.
+ * @return int Exit code (0 on normal termination).
+ */
 
 int main() {
     std::vector<Users*> userDB;
