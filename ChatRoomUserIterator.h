@@ -6,7 +6,8 @@
 
 class Users;
 
-class ChatRoomUserIterator {
+class ChatRoomUserIterator 
+{
     const std::vector<Users*>& vec;
     std::size_t idx;
 public:

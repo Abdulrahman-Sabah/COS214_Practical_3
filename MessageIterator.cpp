@@ -1,7 +1,7 @@
 #include "MessageIterator.h"
 
 
-MessageIterator::MessageIterator(const std::vector<std::string>& msgs) : msgs(msgs) {}
+// MessageIterator::MessageIterator(const std::vector<std::string>& msgs) : msgs(msgs) {}
 
 void MessageIterator::first() 
 { 

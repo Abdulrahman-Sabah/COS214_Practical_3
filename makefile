@@ -68,6 +68,7 @@
 # 	rm -f *.o TestingMain DemoMain
 
 # valgrind_TestingMain: TestingMain
+
 # 	@valgrind --leak-check=full --show-leak-kinds=all --track-origins=yes ./TestingMain
 
 CXX ?= g++
@@ -91,3 +92,19 @@ TestingMain: TestingMain.o $(COMMON_OBJS)
 
 %.o: %.cpp
 	$(CXX) $(CXXFLAGS) -c -o $@ $<
+
+run: TestingMain
+	@echo "Running automated tests (TestingMain)..."
+	./TestingMain
+
+demo-run: DemoMain
+	@echo "Launching interactive demo (DemoMain)..."
+	./DemoMain
+
+clean:
+	rm -f $(OBJS) DemoMain TestingMain
+	@echo "Cleaned object files and executables."
+
+valgrind: TestingMain
+	@echo "Running Valgrind on TestingMain..."
+	valgrind --leak-check=full --show-leak-kinds=all --track-origins=yes ./TestingMain
