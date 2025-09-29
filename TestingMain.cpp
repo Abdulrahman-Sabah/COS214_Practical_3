@@ -18,6 +18,8 @@
 #include "Message.h"
 #include "ReactionDecorator.h"
 #include "ChatRoomUserIterator.h"
+#include "IMessageIterator.h"
+#include "MessageIterator.h"
 
 /**
  * @brief Entry point for the PetSpace demo menu.
@@ -481,6 +483,32 @@ int main()
     delete teach;
     delete teacher1;
     delete teacher2;
+
+    std::vector<std::string> testingMessages{"Hello","Bye","Abdul","Testing"};
+    IMessageIterator* testingIteratorNew = new MessageIterator(testingMessages);
+    testingIteratorNew->first();
+    testingIteratorNew->currentItem();
+    testingIteratorNew->isDone();
+    testingIteratorNew->next();
+
+    std::vector<std::string> testingMessagesHello{"Hello"};
+    MessageIterator testingIterator(testingMessagesHello);
+    testingIterator.first();
+    testingIterator.currentItem();
+    testingIterator.isDone();
+    testingIterator.next();
+
+    std::vector<std::string> Empty{};
+    MessageIterator testingIteratorEmpty(Empty);
+    testingIteratorEmpty.first();
+    testingIteratorEmpty.currentItem();
+    testingIteratorEmpty.isDone();
+    testingIteratorEmpty.next();
+
+
+    delete testingIteratorNew;
+
+
 
     return 0;
 }

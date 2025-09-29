@@ -2,6 +2,11 @@ CXX ?= g++
 CXXFLAGS ?= -std=c++11 -Wall -Wextra -g
 LDFLAGS ?=
 
+ifdef COVERAGE
+CXXFLAGS += -O0 --coverage
+LDFLAGS  += --coverage
+endif
+
 SRCS := $(wildcard *.cpp)
 OBJS := $(patsubst %.cpp,%.o,$(SRCS))
 
@@ -35,3 +40,13 @@ clean:
 valgrind: TestingMain
 	@echo "Running Valgrind on TestingMain..."
 	valgrind --leak-check=full --show-leak-kinds=all --track-origins=yes ./TestingMain
+
+ clean-coverage:
+	rm -f *.gcno *.gcda *.gcov coverage.info
+	rm -rf coverage-report
+	@echo "Cleaned coverage artifacts."
+
+coverage: clean clean-coverage
+	$(MAKE) COVERAGE=1 TestingMain
+	./TestingMain
+	gcov -b -c $(SRCS)
